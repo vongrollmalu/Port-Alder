@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Alder — Painel de Receita Hoteleira</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="./vendor/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Port Alder · Inteligência de Receita</h1>
+      <p>Painel executivo da diretoria da associação</p>
+    </div>
+    <span id="status-dados" class="status">Dados atualizados</span>
+  </header>
+
+  <section class="filtros" aria-label="Filtros">
+    <label>Ano
+      <select id="f-ano"><option value="todos">2027 + 2028</option><option value="2027">2027</option><option value="2028">2028</option></select>
+    </label>
+    <label>Categoria (tier)
+      <select id="f-tier"><option value="todos">Todas</option></select>
+    </label>
+    <label>Hotel
+      <select id="f-hotel"><option value="todos">Todos</option></select>
+    </label>
+    <button id="limpar-filtros" type="button">Limpar filtros</button>
+  </section>
+
+  <main>
+    <section class="decisoes" aria-label="Decisões sugeridas">
+      <p class="secao-ajuda">Resumo automático do recorte selecionado. Use como ponto de investigação, não como recomendação causal.</p>
+      <article><span>01</span><p id="d-revista"><strong>Posição de preço:</strong> calculando.</p></article>
+      <article><span>02</span><p id="d-performance"><strong>Performance:</strong> calculando.</p></article>
+      <article><span>03</span><p id="d-avaliacoes"><strong>Avaliações:</strong> calculando.</p></article>
+    </section>
+    <div id="vazio" class="vazio oculto" role="alert">Nenhum dado para esta combinação de filtros. Tente outro hotel, categoria ou ano.</div>
+    <div id="conteudo" aria-live="polite">
+      <section class="kpis" aria-label="Indicadores-chave">
+        <article class="kpi"><h2>Receita de quartos</h2><p id="k-receita">–</p></article>
+        <article class="kpi"><h2>Ocupação</h2><p id="k-ocup">–</p></article>
+        <article class="kpi"><h2>ADR (diária média)</h2><p id="k-adr">–</p></article>
+        <article class="kpi"><h2>RevPAR</h2><p id="k-revpar">–</p></article>
+        <article class="kpi"><h2>Nota média</h2><p id="k-nota">–</p></article>
+        <article class="kpi"><h2>Avaliações 1–2★</h2><p id="k-baixas">–</p></article>
+      </section>
+
+      <section class="graficos">
+        <div class="card">
+          <h2>Ocupação e ADR mês a mês</h2>
+          <p class="explicacao">A ocupação usa quartos vendidos ÷ disponíveis; o ADR usa receita ÷ quartos vendidos.</p>
+          <canvas id="g-linha" aria-label="Gráfico mensal de ocupação e ADR"></canvas>
+        </div>
+        <div class="card">
+          <h2>RevPAR por categoria (USD)</h2>
+          <p class="explicacao">RevPAR é receita de quartos ÷ quartos disponíveis. Compare categorias sem confundir a diária com ocupação.</p>
+          <canvas id="g-barra" aria-label="Gráfico de RevPAR por categoria"></canvas>
+        </div>
+        <div class="card">
+          <h2>% de decisões com resultado "melhor" na semana seguinte</h2>
+          <p class="explicacao">A associação observada não prova que a ação de preço causou o resultado.</p>
+          <canvas id="g-decisoes" aria-label="Gráfico do resultado das decisões de preço"></canvas>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Ranking de hotéis</h2>
+        <p class="explicacao">Ordenado pela receita de quartos do período selecionado. O filtro atualiza valores e posição.</p>
+        <div class="tabela-wrap">
+          <table id="tabela"><thead><tr><th>Hotel</th><th>Categoria</th><th>Receita (USD)</th><th>Ocupação</th><th>ADR (USD)</th><th>RevPAR (USD)</th><th>Nota</th></tr></thead><tbody></tbody></table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    Fonte: <em>Nice Rooms: Hotel Revenue, MARS and Reviews</em> (Kaggle, CC BY 4.0).
+    <strong>Atenção: o conjunto de dados é sintético</strong> (simulado); as conclusões valem apenas para a cidade fictícia de Port Alder.
+    Resultado após uma decisão de preço não prova causa.
+  </footer>
+
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

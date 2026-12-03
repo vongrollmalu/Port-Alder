@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900">
+<rect width="1400" height="900" fill="#edf1f5"/><style>.card{fill:white;stroke:#cfd7e1}.line{stroke:#cfd7e1}.text{font:20px Arial}.small{font:16px Arial}</style>
+<rect class="card" x="40" y="30" width="1320" height="90"/><text class="text" x="70" y="80">Cabeçalho: Port Alder - Inteligência de Receita</text>
+<rect class="card" x="40" y="140" width="1320" height="100"/><text class="text" x="70" y="180">Filtros</text><rect class="card" x="70" y="195" width="220" height="30"/><rect class="card" x="310" y="195" width="220" height="30"/><rect class="card" x="550" y="195" width="220" height="30"/>
+<g><rect class="card" x="40" y="260" width="315" height="120"/><rect class="card" x="375" y="260" width="315" height="120"/><rect class="card" x="710" y="260" width="315" height="120"/><rect class="card" x="1045" y="260" width="315" height="120"/></g>
+<text class="text" x="70" y="320">KPI Receita</text><text class="text" x="405" y="320">KPI Ocupação</text><text class="text" x="740" y="320">KPI ADR</text><text class="text" x="1075" y="320">KPI RevPAR</text>
+<rect class="card" x="40" y="400" width="640" height="260"/><text class="text" x="70" y="440">Gráfico mensal: ocupação e ADR</text>
+<rect class="card" x="700" y="400" width="660" height="260"/><text class="text" x="730" y="440">Gráfico RevPAR por categoria</text>
+<rect class="card" x="40" y="680" width="1320" height="150"/><text class="text" x="70" y="720">Tabela ranking de hotéis</text><text class="small" x="70" y="760">Em celular: cartões empilhados e tabela com rolagem horizontal</text>
+</svg>

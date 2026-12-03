@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="920" viewBox="0 0 1600 920" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama ER do banco Nice Rooms</title>
+  <desc id="description">Entidades hoteleiras e relações por chaves primárias e estrangeiras, incluindo a associação semanal de avaliações e decisões.</desc>
+  <rect width="1600" height="920" fill="#f7f9fc"/>
+  <style>
+    .box{fill:#fff;stroke:#1f4e79;stroke-width:2}
+    .name{font:bold 18px Arial,sans-serif;fill:#1f4e79}
+    .field{font:14px Arial,sans-serif;fill:#1d2733}
+    .line{fill:none;stroke:#e07b00;stroke-width:2}
+    .label{font:bold 12px Arial,sans-serif;fill:#5b6773}
+  </style>
+  <text x="800" y="34" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#1d2733">Modelo Entidade-Relacionamento — Nice Rooms</text>
+
+  <g class="line">
+    <path d="M800 180 V250 H155 V320"/>
+    <path d="M800 250 H465 V320"/>
+    <path d="M800 250 H775 V320"/>
+    <path d="M800 250 H1085 V320"/>
+    <path d="M800 250 H1395 V320"/>
+    <path d="M650 130 H20 V600 H480 V660"/>
+    <path d="M775 470 V560 H600 V660"/>
+    <path d="M930 395 H970"/>
+    <path d="M970 740 H630"/>
+  </g>
+  <g class="label">
+    <text x="130" y="286">1:N</text><text x="440" y="286">1:N</text>
+    <text x="750" y="286">1:N</text><text x="1060" y="286">1:N</text>
+    <text x="1370" y="286">1:N</text><text x="945" y="385">1:0..1</text>
+    <text x="450" y="590">1:N hotel→avaliações</text>
+    <text x="650" y="548">1:N semana→avaliações</text>
+    <text x="730" y="726">1:N</text>
+  </g>
+
+  <g transform="translate(650 70)">
+    <rect class="box" width="300" height="110" rx="8"/>
+    <text class="name" x="16" y="28">HOTELS</text>
+    <text class="field" x="16" y="54">PK hotel_id</text>
+    <text class="field" x="16" y="76">name, tier, rooms, base_rate</text>
+    <text class="field" x="16" y="98">amenities (lista na origem)</text>
+  </g>
+  <g transform="translate(40 320)">
+    <rect class="box" width="230" height="150" rx="8"/>
+    <text class="name" x="14" y="28">ROOM_TYPES</text>
+    <text class="field" x="14" y="58">PK room_type_id</text>
+    <text class="field" x="14" y="84">FK hotel_id</text>
+    <text class="field" x="14" y="110">room_type, rooms</text>
+  </g>
+  <g transform="translate(350 320)">
+    <rect class="box" width="230" height="150" rx="8"/>
+    <text class="name" x="14" y="28">DAILY_MARKET</text>
+    <text class="field" x="14" y="58">PK hotel_id + date</text>
+    <text class="field" x="14" y="84">FK hotel_id</text>
+    <text class="field" x="14" y="110">occupancy, ADR, revenue</text>
+  </g>
+  <g transform="translate(660 320)">
+    <rect class="box" width="230" height="150" rx="8"/>
+    <text class="name" x="14" y="28">WEEKLY_PERFORMANCE</text>
+    <text class="field" x="14" y="58">PK hotel_id + week_start</text>
+    <text class="field" x="14" y="84">FK hotel_id</text>
+    <text class="field" x="14" y="110">occupancy, revenue, rating</text>
+  </g>
+  <g transform="translate(970 320)">
+    <rect class="box" width="230" height="150" rx="8"/>
+    <text class="name" x="14" y="28">RATE_DECISIONS</text>
+    <text class="field" x="14" y="58">PK decision_id</text>
+    <text class="field" x="14" y="84">FK hotel_id + week_start</text>
+    <text class="field" x="14" y="110">UNIQUE hotel_id + week_start</text>
+    <text class="field" x="14" y="136">action, outcome</text>
+  </g>
+  <g transform="translate(1280 320)">
+    <rect class="box" width="280" height="150" rx="8"/>
+    <text class="name" x="14" y="28">HOTEL_AMENITIES</text>
+    <text class="field" x="14" y="58">PK hotel_id + amenity</text>
+    <text class="field" x="14" y="84">FK hotel_id</text>
+    <text class="field" x="14" y="110">one amenity per row</text>
+  </g>
+  <g transform="translate(330 660)">
+    <rect class="box" width="300" height="160" rx="8"/>
+    <text class="name" x="14" y="28">REVIEWS</text>
+    <text class="field" x="14" y="58">PK review_id</text>
+    <text class="field" x="14" y="84">FK hotel_id, scenario_id</text>
+    <text class="field" x="14" y="110">FK hotel_id + week_start</text>
+    <text class="field" x="14" y="136">rating, review text, response</text>
+  </g>
+  <g transform="translate(970 660)">
+    <rect class="box" width="300" height="160" rx="8"/>
+    <text class="name" x="14" y="28">REVIEW_SCENARIOS</text>
+    <text class="field" x="14" y="58">PK scenario_id</text>
+    <text class="field" x="14" y="84">label, rating_band</text>
+    <text class="field" x="14" y="110">recovery_action</text>
+  </g>
+  <text x="800" y="880" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#5b6773">A decisão é única por hotel/semana; avaliações e decisões apontam à semana do mesmo hotel.</text>
+</svg>

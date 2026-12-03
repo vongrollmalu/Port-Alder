@@ -1,0 +1,49 @@
+:root{--azul:#1f4e79;--laranja:#e07b00;--cinza:#f3f5f8;--texto:#1d2733;--borda:#d9dee5}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--cinza);color:var(--texto)}
+/* Cabeçalho, controles e áreas principais */
+.topo{background:var(--azul);color:#fff;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.status{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;font-size:.75rem;white-space:nowrap}
+.topo h1{margin:0;font-size:1.4rem}.topo p{margin:4px 0 0;opacity:.85}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;padding:14px 20px;background:#fff;border-bottom:1px solid var(--borda)}
+.filtros label{display:flex;flex-direction:column;font-size:.8rem;gap:4px;flex:1 1 160px;min-width:0}
+select{width:100%;min-width:0;padding:8px;font-size:1rem;border:1px solid var(--borda);border-radius:6px}
+#limpar-filtros{align-self:end;min-height:38px;border:0;border-radius:6px;background:#eef3f8;color:var(--azul);font-weight:700;cursor:pointer}
+#limpar-filtros:hover{background:#dfeaf4}
+main{padding:16px 20px;max-width:1200px;margin:auto}
+/* Resumo executivo e cartões dos indicadores */
+.decisoes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.secao-ajuda{grid-column:1/-1;margin:0;color:#5b6773;font-size:.82rem}
+.decisoes article{display:flex;align-items:flex-start;gap:10px;background:#fff;border-left:4px solid var(--laranja);border-radius:8px;padding:12px;box-shadow:0 2px 8px rgba(31,78,121,.06)}
+.decisoes span{font-size:.75rem;font-weight:800;color:var(--laranja)}
+.decisoes p{margin:0;font-size:.82rem;line-height:1.35}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:12px}
+.kpi h2{margin:0;font-size:.75rem;color:#5b6773;font-weight:600}
+.kpi p{margin:6px 0 0;font-size:1.5rem;font-weight:700;color:var(--azul)}
+/* Gráficos e tabela mantêm rolagem sem quebrar o layout estreito */
+.graficos{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--borda);border-radius:8px;padding:12px;min-width:0}
+.card h2{font-size:.95rem;margin:0 0 8px}
+.explicacao{font-size:.78rem;color:#5b6773;line-height:1.45;margin:0 0 10px}
+.tabela-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:8px;border-bottom:1px solid var(--borda);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{background:var(--cinza)}
+.vazio{background:#fff3cd;border:1px solid #ffe08a;padding:16px;border-radius:8px;text-align:center}
+.oculto{display:none}
+footer{padding:16px 20px;font-size:.8rem;color:#5b6773;text-align:center}
+canvas{max-height:360px}
+@media (max-width:700px){
+  .topo{align-items:flex-start}.status{display:none}
+  .topo h1{font-size:1.08rem}
+  main,.filtros{padding:12px}
+  .filtros label{flex-basis:100%}
+  .decisoes{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kpi{padding:10px}.kpi p{font-size:1.12rem}
+  .graficos{grid-template-columns:1fr}
+  .card{padding:10px}
+  #limpar-filtros{width:100%}
+}
